@@ -20,22 +20,18 @@ jobs:
           target: 'desktop'
           arch: 'win32_mingw81'
 
-      - name: Télécharger FMOD Ex
+      - name: Afficher la structure et compiler
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path "C:/fmod/inc", "C:/fmod/lib"
-          Invoke-WebRequest -Uri "https://githubusercontent.com" -OutFile "check.pro"
-          Get-Content "check.pro"
-
-      - name: Compiler UltraTools
-        shell: pwsh
-        run: |
-          cd src
-          qmake "UltraTools Editor.pro"
+          $proFile = Get-ChildItem -Recurse -Filter "*.pro" | Select-Object -First 1
+          Write-Host "Fichier projet trouve : $($proFile.FullName)"
+          Get-Content $proFile.FullName
+          Set-Location $proFile.DirectoryName
+          qmake $proFile.Name
           mingw32-make -j4
 
       - name: Envoyer l'exécutable
         uses: actions/upload-artifact@v4
         with:
           name: UltraTools-UTF8
-          path: src/release/UltraTools*.exe
+          path: "**/release/*.exe"
