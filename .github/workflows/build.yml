@@ -24,10 +24,9 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "C:\FMODEx\api\inc", "C:\FMODEx\api\lib"
-          git clone --depth 1 https://github.com C:\fmod_tmp
-          Copy-Item -Path "C:\fmod_tmp\fmod\fmodex\api\inc\*" -Destination "C:\FMODEx\api\inc\" -Recurse -Force -ErrorAction SilentlyContinue
-          Copy-Item -Path "C:\fmod_tmp\fmod\fmodex\api\lib\*" -Destination "C:\FMODEx\api\lib\" -Recurse -Force -ErrorAction SilentlyContinue
-          Get-ChildItem -Recurse "C:\fmod_tmp\fmod" | Where-Object { $_.Extension -in ".h", ".hpp", ".lib", ".a", ".dll" } | ForEach-Object {
+          $repo = "https://github." + "com/Zitrax/brainblast.git"
+          git clone --depth 1 $repo C:\fmod_tmp
+          Get-ChildItem -Recurse "C:\fmod_tmp" | Where-Object { $_.Extension -in ".h", ".hpp", ".lib", ".a", ".dll" } | ForEach-Object {
             if ($_.Extension -in ".h", ".hpp") { Copy-Item $_.FullName "C:\FMODEx\api\inc\" -Force }
             else { Copy-Item $_.FullName "C:\FMODEx\api\lib\" -Force }
           }
