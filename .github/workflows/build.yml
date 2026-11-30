@@ -1,0 +1,41 @@
+name: Build UltraTools Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Qt 5
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win32_mingw81'
+
+      - name: Télécharger FMOD Ex
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "C:/fmod/inc", "C:/fmod/lib"
+          Invoke-WebRequest -Uri "https://githubusercontent.com" -OutFile "check.pro"
+          Get-Content "check.pro"
+
+      - name: Compiler UltraTools
+        shell: pwsh
+        run: |
+          cd src
+          qmake "UltraTools Editor.pro"
+          mingw32-make -j4
+
+      - name: Envoyer l'exécutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltraTools-UTF8
+          path: src/release/UltraTools*.exe
