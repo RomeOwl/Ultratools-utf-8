@@ -32,19 +32,21 @@ jobs:
           }
           Copy-Item "fmodex*.dll" "C:\FMODEx\api\lib\fmodex.dll" -Force
 
-      - name: Compiler UltraTools (32-bit)
+      - name: Compiler et préparer le dossier autonome
         shell: pwsh
         run: |
           $mingwBin = Get-ChildItem -Path "D:\a" -Recurse -Filter "g++.exe" | Where-Object { $_.FullName -match "mingw810_32" } | Select-Object -First 1 -ExpandProperty DirectoryName
-          Write-Host "Compilateur trouve : $mingwBin"
-          if ($mingwBin) { $env:PATH = "$mingwBin;$env:PATH" }
+          $qtBin = Get-ChildItem -Path "D:\a" -Recurse -Filter "qmake.exe" | Where-Object { $_.FullName -match "mingw81_32" } | Select-Object -First 1 -ExpandProperty DirectoryName
+          $env:PATH = "$qtBin;$mingwBin;$env:PATH"
           $proFile = Get-ChildItem -Recurse -Filter "*.pro" | Select-Object -First 1
           Set-Location $proFile.DirectoryName
           qmake $proFile.Name
           mingw32-make -j4
+          windeployqt "release/UltraTools Editor.exe"
+          Copy-Item "C:\FMODEx\api\lib\fmodex.dll" "release\" -Force
 
-      - name: Envoyer l'exécutable
+      - name: Envoyer le dossier complet
         uses: actions/upload-artifact@v4
         with:
-          name: UltraTools-UTF8
-          path: "**/release/*.exe"
+          name: UltraTools-UTF8-Complet
+          path: "**/release/**"
