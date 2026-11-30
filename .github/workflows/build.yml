@@ -26,13 +26,10 @@ jobs:
           New-Item -ItemType Directory -Force -Path "C:\FMODEx\api\inc", "C:\FMODEx\api\lib"
           $repo = "https://github." + "com/Zitrax/brainblast.git"
           git clone --depth 1 $repo C:\fmod_tmp
-          Get-ChildItem -Recurse "C:\fmod_tmp" | Where-Object { $_.Extension -in ".h", ".hpp", ".lib", ".a", ".dll" } | ForEach-Object {
-            if ($_.Extension -in ".h", ".hpp") { Copy-Item $_.FullName "C:\FMODEx\api\inc\" -Force }
-            else { Copy-Item $_.FullName "C:\FMODEx\api\lib\" -Force }
+          Get-ChildItem -Recurse "C:\fmod_tmp" | Where-Object { $_.Extension -in ".h", ".hpp" } | ForEach-Object {
+            Copy-Item $_.FullName "C:\FMODEx\api\inc\" -Force
           }
-          Get-ChildItem "C:\FMODEx\api\lib\"
-          $libFile = Get-ChildItem "C:\FMODEx\api\lib\" | Where-Object { $_.Name -match "fmodex.*\.(lib|a|dll)$" } | Select-Object -First 1
-          if ($libFile) { Copy-Item $libFile.FullName "C:\FMODEx\api\lib\fmodex.lib" -Force }
+          Copy-Item "fmodex*.dll" "C:\FMODEx\api\lib\fmodex.dll" -Force
 
       - name: Compiler UltraTools
         shell: pwsh
