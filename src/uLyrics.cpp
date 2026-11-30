@@ -43,6 +43,7 @@ Lyrics::Lyrics(QWidget * parent)
 void Lyrics::parseLine(QString &line)
 {
     QTextStream in(&line);
+	in.setCodec("UTF-8");
     QChar typeChar = in.read(1).at(0);
     if(typeChar == '#' || typeChar == 'E')
     {
