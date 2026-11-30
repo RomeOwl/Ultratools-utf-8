@@ -36,8 +36,8 @@ jobs:
         run: |
           $proFile = Get-ChildItem -Recurse -Filter "*.pro" | Select-Object -First 1
           Set-Location $proFile.DirectoryName
-                 qmake $proFile.Name "QMAKE_CXXFLAGS+=-w"
-       mingw32-make -j1
+          qmake $proFile.Name "QMAKE_CXXFLAGS+=-w"
+          mingw32-make -j1
 
       - name: Envoyer l'exécutable
         uses: actions/upload-artifact@v4
