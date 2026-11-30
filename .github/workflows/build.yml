@@ -30,6 +30,9 @@ jobs:
             if ($_.Extension -in ".h", ".hpp") { Copy-Item $_.FullName "C:\FMODEx\api\inc\" -Force }
             else { Copy-Item $_.FullName "C:\FMODEx\api\lib\" -Force }
           }
+          Get-ChildItem "C:\FMODEx\api\lib\"
+          $libFile = Get-ChildItem "C:\FMODEx\api\lib\" | Where-Object { $_.Name -match "fmodex.*\.(lib|a|dll)$" } | Select-Object -First 1
+          if ($libFile) { Copy-Item $libFile.FullName "C:\FMODEx\api\lib\fmodex.lib" -Force }
 
       - name: Compiler UltraTools
         shell: pwsh
