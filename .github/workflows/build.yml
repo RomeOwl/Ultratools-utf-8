@@ -35,8 +35,8 @@ jobs:
       - name: Compiler UltraTools (32-bit)
         shell: pwsh
         run: |
-          $mingwBin = Get-ChildItem -Path "D:\a" -Recurse -Filter "g++.exe" | Where-Object { $_.FullName -match "mingw.*32" } | Select-Object -First 1 -ExpandProperty DirectoryName
-          Write-Host "Compilateur 32-bit trouve : $mingwBin"
+          $mingwBin = Get-ChildItem -Path "D:\a" -Recurse -Filter "g++.exe" | Where-Object { $_.FullName -match "mingw810_32" } | Select-Object -First 1 -ExpandProperty DirectoryName
+          Write-Host "Compilateur trouve : $mingwBin"
           if ($mingwBin) { $env:PATH = "$mingwBin;$env:PATH" }
           $proFile = Get-ChildItem -Recurse -Filter "*.pro" | Select-Object -First 1
           Set-Location $proFile.DirectoryName
