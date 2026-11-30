@@ -20,12 +20,18 @@ jobs:
           target: 'desktop'
           arch: 'win32_mingw81'
 
-      - name: Afficher la structure et compiler
+      - name: Préparer FMOD Ex
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "C:\FMODEx\api\inc", "C:\FMODEx\api\lib"
+          git clone --depth 1 https://github.com C:\fmod_tmp
+          Copy-Item -Path "C:\fmod_tmp\inc\*" -Destination "C:\FMODEx\api\inc\" -Recurse -Force
+          Copy-Item -Path "C:\fmod_tmp\lib\*" -Destination "C:\FMODEx\api\lib\" -Recurse -Force
+
+      - name: Compiler UltraTools
         shell: pwsh
         run: |
           $proFile = Get-ChildItem -Recurse -Filter "*.pro" | Select-Object -First 1
-          Write-Host "Fichier projet trouve : $($proFile.FullName)"
-          Get-Content $proFile.FullName
           Set-Location $proFile.DirectoryName
           qmake $proFile.Name
           mingw32-make -j4
