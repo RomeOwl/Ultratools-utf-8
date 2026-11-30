@@ -57,10 +57,12 @@ double max(double a,double b)
 {
     return (a>b?a:b);
 }
+/*
 double abs(double in_x)
 {
     return (in_x<0?-in_x:in_x);
 }
+*/
 
 double min(double a,double b)
 {
